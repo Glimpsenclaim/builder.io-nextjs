@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import styles from "./styles.module.css";
 
 interface TableRow {
@@ -9,16 +9,41 @@ interface TableRow {
   jobTitle: string;
 }
 
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  status: string;
+}
+
 interface DashboardProps {
   balance?: string;
 }
 
+type TabType = "dashboard" | "users";
+
 function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
+  const [activeTab, setActiveTab] = useState<TabType>("dashboard");
+
   const tableData: TableRow[] = [
     { id: 1, name: "Darlene Robertson", dateOfBirth: "02/07/1971", jobTitle: "Dog Trainer" },
     { id: 2, name: "Ronald Richards", dateOfBirth: "28/03/1968", jobTitle: "Marketing Head" },
     { id: 3, name: "Jenone Bell", dateOfBirth: "12/08/1985", jobTitle: "President of Sales" },
   ];
+
+  const usersData: User[] = [
+    { id: 1, name: "Darlene Robertson", email: "darlene@example.com", role: "Admin", status: "Active" },
+    { id: 2, name: "Ronald Richards", email: "ronald@example.com", role: "User", status: "Active" },
+    { id: 3, name: "Jenone Bell", email: "jenone@example.com", role: "Manager", status: "Inactive" },
+    { id: 4, name: "Kristin Watson", email: "kristin@example.com", role: "User", status: "Active" },
+    { id: 5, name: "Jack Anderson", email: "jack@example.com", role: "User", status: "Active" },
+    { id: 6, name: "Annette Black", email: "annette@example.com", role: "Editor", status: "Inactive" },
+  ];
+
+  const handleNavItemClick = (tab: TabType) => {
+    setActiveTab(tab);
+  };
 
   return (
     <div className={styles.dashboard}>
