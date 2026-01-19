@@ -294,15 +294,19 @@
 }
 
 .tableHeader:nth-child(2) {
-  width: 316px;
+  width: 250px;
 }
 
 .tableHeader:nth-child(3) {
-  width: 150px;
+  width: 200px;
 }
 
 .tableHeader:nth-child(4) {
-  width: 358px;
+  width: 150px;
+}
+
+.tableHeader:nth-child(5) {
+  width: 150px;
 }
 
 .tableRow {
@@ -324,17 +328,58 @@
   letter-spacing: -0.32px;
 }
 
+/* Users Header */
+.usersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+.pageTitle {
+  color: #545F71;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.64px;
+  margin: 0;
+}
+
+/* Status Badge */
+.statusBadge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+}
+
+.statusActive {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.statusInactive {
+  background: #FFF3E0;
+  color: #E65100;
+}
+
 /* Responsive adjustments */
 @media (max-width: 1280px) {
   .mainContent {
     max-width: calc(100% - 337px - 25px);
   }
-  
+
   .tableContainer {
     width: 100%;
     max-width: 901px;
   }
-  
+
   .table {
     width: 100%;
   }
